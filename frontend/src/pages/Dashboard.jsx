@@ -25,7 +25,7 @@ const Dashboard = () => {
             <div className="min-h-screen bg-gray-50 flex items-center justify-center">
                 <div className="text-center">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto"></div>
-                    <p className="mt-4 text-gray-600">Fetching your location and nearby Theater...</p>
+                    <p className="mt-4 text-gray-600">Fetching your location and nearby Service Center...</p>
                 </div>
             </div>
         );
@@ -55,7 +55,7 @@ const Dashboard = () => {
 
             // GET nearby places (theaters/hospitals/etc)
             const res = await axios.get(
-                `${serverurl}/api/shops/nearby?lat=${location.lat}&lng=${location.lng}&radius=1500&types=movie_theater&withCentroid=true`
+                `${serverurl}/api/shops/nearby?lat=${location.lat}&lng=${location.lng}&radius=1500&types=car_repair&withCentroid=true`
             );
 
             const places = res.data.data;
@@ -95,7 +95,7 @@ const Dashboard = () => {
                     <div className="flex justify-between items-center h-16">
                         <div className="flex items-center space-x-3">
                             <Film className="w-8 h-8 text-purple-600" />
-                            <h1 className="text-2xl font-bold text-gray-900">Movie Theaters</h1>
+                            <h1 className="text-2xl font-bold text-gray-900">Car Service Centers</h1>
                         </div>
 
                         <div className="flex items-center space-x-4">
@@ -142,25 +142,25 @@ const Dashboard = () => {
                         </div>
                         <div className="text-center bg-white/20 backdrop-blur-sm rounded-xl p-6">
                             <div className="text-4xl font-bold">{theaters.length}</div>
-                            <div className="text-sm text-purple-100 mt-1">Theaters Found</div>
+                            <div className="text-sm text-purple-100 mt-1">Service Centers Found</div>
                         </div>
                     </div>
                 </div>
 
-                {/* Theaters Section */}
+                {/* Service Centers Section */}
                 <div className="mb-6 flex items-center justify-between">
-                    <h3 className="text-2xl font-bold text-gray-900 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-lg">Nearby Theater</h3>
+                    <h3 className="text-2xl font-bold text-gray-900 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-lg">Nearby Service Centers</h3>
                     <div className="flex items-center space-x-2 text-sm text-gray-600 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-lg">
                         <Search className="w-4 h-4" />
                         <span>Within 1500m radius</span>
                     </div>
                 </div>
 
-                {/* Theaters Grid */}
+                {/* Service Centers Grid */}
                 {theaters.length === 0 ? (
                     <div className="text-center bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-12">
                         <Film className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                        <p className="text-gray-600 text-lg">No Theater found nearby</p>
+                        <p className="text-gray-600 text-lg">No Service Center found nearby</p>
                         <p className="text-gray-500 text-sm mt-2">Try adjusting your location or search radius</p>
                     </div>
                 ) : (
@@ -188,7 +188,7 @@ const Dashboard = () => {
                                     <h4 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors">
                                         {theater?.structured_formatting?.main_text ||
                                             theater?.name ||
-                                            "Movie Theater"}
+                                            "Unnamed Service Center"}
                                     </h4>
 
                                     {/* Address */}

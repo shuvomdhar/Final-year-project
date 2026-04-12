@@ -48,7 +48,7 @@ export const TheaterProvider = ({ children }) => {
 
   try {
     const response = await fetch(
-      `${serverurl}/api/shops/nearby?lat=${lat}&lng=${lng}&radius=1500&types=movie_theater&withCentroid=true`
+      `${serverurl}/api/shops/nearby?lat=${lat}&lng=${lng}&radius=1500&types=car_repair&withCentroid=true`
     );
 
     if (!response.ok) {
